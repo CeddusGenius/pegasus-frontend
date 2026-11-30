@@ -15,17 +15,20 @@
 // along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
-import QtQuick 2.6
+import QtQuick 2.15
+import QtQuick.Window 2.15
 
 
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: Window.height <= 300
+
     property alias model: list.model
     property alias index: list.currentIndex
 
-    readonly property int textSize: vpx(22)
-    readonly property int itemHeight: 2.25 * textSize
+    readonly property int textSize: isLowRes ? 9 : vpx(22)
+    readonly property int itemHeight: isLowRes ? 20 : 2.25 * textSize
 
     signal close
     signal select(int index)
@@ -82,16 +85,16 @@ FocusScope {
     Rectangle {
         id: box
 
-        width: vpx(280)
-        height: parent.height * 0.84
+        width: root.isLowRes ? Math.min(parent.width * 0.65, 220) : vpx(280)
+        height: parent.height * (root.isLowRes ? 0.88 : 0.84)
         anchors.verticalCenter: parent.verticalCenter
 
         anchors.left: parent.right
-        anchors.rightMargin: height * 0.04
+        anchors.rightMargin: root.isLowRes ? 6 : height * 0.04
         visible: x < parent.width
 
         color: "#eee"
-        radius: vpx(8)
+        radius: root.isLowRes ? 3 : vpx(8)
 
         MouseArea {
             anchors.fill: parent
@@ -146,14 +149,19 @@ FocusScope {
             Text {
                 id: label
 
+                anchors.left: parent.left
+                anchors.leftMargin: root.isLowRes ? 8 : vpx(24)
                 anchors.right: parent.right
-                anchors.rightMargin: vpx(24)
+                anchors.rightMargin: root.isLowRes ? 8 : vpx(24)
                 anchors.verticalCenter: parent.verticalCenter
 
                 text: model.name
                 color: "#444"
                 font.pixelSize: root.textSize
                 font.family: globalFonts.sans
+                renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
+                elide: Text.ElideRight
+                horizontalAlignment: Text.AlignRight
             }
 
             MouseArea {
