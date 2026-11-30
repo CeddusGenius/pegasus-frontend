@@ -15,14 +15,16 @@
 // along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
-import QtQuick 2.0
+import QtQuick 2.15
+import QtQuick.Window 2.15
 
 
 Item {
+    readonly property bool isLowRes: Window.height <= 300
     property alias text: title.text
 
     width: parent.width
-    height: vpx(74)
+    height: isLowRes ? 28 : vpx(74)
 
     Rectangle {
         anchors.fill: parent
@@ -34,18 +36,19 @@ Item {
         id: title
 
         color: "#eee"
-        font.pixelSize: vpx(36)
+        font.pixelSize: isLowRes ? 16 : vpx(36)
         font.family: globalFonts.sans
+        renderType: isLowRes ? Text.NativeRendering : Text.QtRendering
 
-        anchors.left: parent.horizontalCenter
-        anchors.leftMargin: parent.width * -0.4
+        anchors.left: isLowRes ? parent.left : parent.horizontalCenter
+        anchors.leftMargin: isLowRes ? 12 : parent.width * -0.4
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: vpx(10)
+        anchors.bottomMargin: isLowRes ? 4 : vpx(10)
     }
 
     Rectangle {
         width: parent.width * 0.97
-        height: vpx(1)
+        height: isLowRes ? 1 : vpx(1)
         color: "#555"
 
         anchors.bottom: parent.bottom
