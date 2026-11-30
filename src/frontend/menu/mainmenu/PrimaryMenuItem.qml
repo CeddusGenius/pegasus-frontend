@@ -15,11 +15,15 @@
 // along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
-import QtQuick 2.8
+import QtQuick 2.15
+import QtQuick.Window 2.15
+
 
 GenericMenuItem {
+    readonly property bool isLowRes: Window.height <= 300
+
     z: 1000
     activeColor: "#555"
     inactiveColor: "#333"
-    textSizePx: vpx(50)
+    textSizePx: isLowRes ? 16 : vpx(50)
 }
