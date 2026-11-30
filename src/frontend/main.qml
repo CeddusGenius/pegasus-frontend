@@ -28,6 +28,8 @@ Window {
     title: "Pegasus"
     color: "#000"
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     visibility: Internal.settings.fullscreen
                 ? Window.FullScreen : Window.AutomaticVisibility
 
@@ -41,6 +43,7 @@ Window {
     FontLoader { id: monoFont; source: "/fonts/RobotoMono-Regular.ttf" }
     FontLoader { id: condensedFont; source: "/fonts/RobotoCondensed-Regular.ttf" }
     FontLoader { id: condensedBoldFont; source: "/fonts/RobotoCondensed-Bold.ttf" }
+    FontLoader { id: pixelFont; source: "qrc:/frontend/assets/PixeloidSans.ttf" }
 
 
     // a globally avalable utility object
@@ -48,12 +51,14 @@ Window {
         id: global
 
         readonly property real winScale: Math.min(width / 1280.0, height / 720.0)
+        readonly property string activePixelFont: pixelFont.status === FontLoader.Ready
+                                                  ? pixelFont.name : sansFont.name
 
         property QtObject fonts: QtObject {
-            readonly property string sans: sansFont.name
-            readonly property string sansBold: sansBoldFont.name
-            readonly property string condensed: condensedFont.name
-            readonly property string condensedBold: condensedBoldFont.name
+            readonly property string sans: appWindow.isLowRes ? global.activePixelFont : sansFont.name
+            readonly property string sansBold: appWindow.isLowRes ? global.activePixelFont : sansBoldFont.name
+            readonly property string condensed: appWindow.isLowRes ? global.activePixelFont : condensedFont.name
+            readonly property string condensedBold: appWindow.isLowRes ? global.activePixelFont : condensedBoldFont.name
             readonly property string mono: monoFont.name
         }
     }
