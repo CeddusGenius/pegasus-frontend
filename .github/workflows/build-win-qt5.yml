@@ -18,7 +18,7 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Qt 5.15.2 & OpenSSL 1.1.1
+      - name: Install Qt 5.15.2
         id: install-qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -26,7 +26,11 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win64_msvc2019_64'
-          tools: 'tools_openssl_x64'
+
+      - name: Install OpenSSL 1.1.1
+        shell: pwsh
+        run: |
+          choco install openssl.light --version=1.1.1.2100 -y --no-progress
 
       - name: Download SDL2
         shell: pwsh
@@ -62,9 +66,8 @@ jobs:
           if (!(Test-Path "dist\QtGraphicalEffects")) {
             Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\QtGraphicalEffects" -Destination "dist\QtGraphicalEffects" -Recurse
           }
-          $qtBaseDir = Split-Path -Parent (Split-Path -Parent $env:QT_ROOT_DIR)
-          Copy-Item -Path "$qtBaseDir\Tools\OpenSSL\Win_x64\bin\libcrypto-1_1-x64.dll" -Destination "dist\"
-          Copy-Item -Path "$qtBaseDir\Tools\OpenSSL\Win_x64\bin\libssl-1_1-x64.dll" -Destination "dist\"
+          Copy-Item -Path "C:\Program Files\OpenSSL-Win64\bin\libcrypto-1_1-x64.dll" -Destination "dist\"
+          Copy-Item -Path "C:\Program Files\OpenSSL-Win64\bin\libssl-1_1-x64.dll" -Destination "dist\"
           Compress-Archive -Path "dist\*" -DestinationPath "pegasus-fe-win64-qt5.zip" -Force
 
       - name: Publish GitHub Release
