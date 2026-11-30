@@ -15,22 +15,25 @@
 // along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
-import QtQuick 2.0
+import QtQuick 2.15
+import QtQuick.Window 2.15
 
 
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: Window.height <= 300
+
     property alias label: label.text
 
-    readonly property int fontSize: vpx(22)
-    readonly property int horizontalPadding: vpx(30)
+    readonly property int fontSize: isLowRes ? 9 : vpx(22)
+    readonly property int horizontalPadding: isLowRes ? 8 : vpx(30)
 
     signal activate()
 
 
     width: parent.width
-    height: fontSize * 2.5
+    height: isLowRes ? 22 : fontSize * 2.5
     opacity: enabled ? 1.0 : 0.25
 
     Keys.onPressed: {
@@ -45,7 +48,7 @@ FocusScope {
         id: underline
 
         width: parent.width
-        height: vpx(3)
+        height: isLowRes ? 2 : vpx(3)
         anchors.bottom: parent.bottom
 
         color: "#3aa"
@@ -57,11 +60,15 @@ FocusScope {
 
         anchors.left: parent.left
         anchors.leftMargin: horizontalPadding
+        anchors.right: parent.right
+        anchors.rightMargin: horizontalPadding
         anchors.verticalCenter: parent.verticalCenter
 
         color: "#eee"
         font.pixelSize: fontSize
         font.family: globalFonts.sans
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
+        elide: Text.ElideRight
     }
 
     MouseArea {
