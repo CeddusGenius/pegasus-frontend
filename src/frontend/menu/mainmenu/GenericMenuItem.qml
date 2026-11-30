@@ -15,9 +15,15 @@
 // along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
-import QtQuick 2.8
+import QtQuick 2.15
+import QtQuick.Window 2.15
+
 
 Rectangle {
+    id: root
+
+    readonly property bool isLowRes: Window.height <= 300
+
     property color activeColor
     property color inactiveColor
     property bool selected: false
@@ -28,7 +34,7 @@ Rectangle {
     signal activated()
 
     width: parent.width
-    height: textSizePx * 2
+    height: isLowRes ? Math.max(textSizePx + 10, 20) : textSizePx * 2
     color: selected || mouseArea.containsMouse ? activeColor : inactiveColor
 
     Keys.onPressed: {
@@ -41,12 +47,16 @@ Rectangle {
     Text {
         id: itemLabel
         anchors {
-            right: parent.right; rightMargin: vpx(32)
+            left: parent.left; leftMargin: root.isLowRes ? 8 : vpx(16)
+            right: parent.right; rightMargin: root.isLowRes ? 10 : vpx(32)
             verticalCenter: parent.verticalCenter
         }
+        horizontalAlignment: Text.AlignRight
+        elide: Text.ElideRight
         color: "#eee"
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
         font {
-            bold: true
+            bold: !root.isLowRes
             pixelSize: textSizePx
             family: globalFonts.condensed
         }
