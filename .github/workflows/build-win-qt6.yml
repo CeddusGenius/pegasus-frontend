@@ -51,6 +51,7 @@ jobs:
         shell: pwsh
         run: |
           mkdir dist
+          mkdir dist\qml
           mkdir dist\config
           mkdir dist\config\themes
           Copy-Item "build\src\app\Release\pegasus-fe.exe" -Destination "dist\"
@@ -60,13 +61,14 @@ jobs:
           Copy-Item -Path "src\themes\pegasus-theme-grid" -Destination "dist\config\themes\" -Recurse
           New-Item -Path "dist\portable.txt" -ItemType File
           & "${{ env.QT_ROOT_DIR }}\bin\windeployqt.exe" --qmldir src\frontend --qmldir src\themes dist\pegasus-fe.exe
-          if (!(Test-Path "dist\qml\QtMultimedia") -and !(Test-Path "dist\QtMultimedia")) {
-            Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\QtMultimedia" -Destination "dist\QtMultimedia" -Recurse
+          if (!(Test-Path "dist\qml\QtMultimedia")) {
+            Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\QtMultimedia" -Destination "dist\qml\QtMultimedia" -Recurse
           }
-          if (!(Test-Path "dist\qml\Qt5Compat") -and !(Test-Path "dist\Qt5Compat")) {
-            Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\Qt5Compat" -Destination "dist\Qt5Compat" -Recurse
+          if (!(Test-Path "dist\qml\Qt5Compat")) {
+            Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\Qt5Compat" -Destination "dist\qml\Qt5Compat" -Recurse
           }
           Copy-Item -Path "${{ env.QT_ROOT_DIR }}\bin\Qt6Multimedia*.dll" -Destination "dist\" -Force
+          Copy-Item -Path "${{ env.QT_ROOT_DIR }}\bin\avcodec*.dll", "${{ env.QT_ROOT_DIR }}\bin\avformat*.dll", "${{ env.QT_ROOT_DIR }}\bin\avutil*.dll", "${{ env.QT_ROOT_DIR }}\bin\swresample*.dll", "${{ env.QT_ROOT_DIR }}\bin\swscale*.dll" -Destination "dist\" -ErrorAction SilentlyContinue
           if (Test-Path "${{ env.QT_ROOT_DIR }}\plugins\multimedia") {
             Copy-Item -Path "${{ env.QT_ROOT_DIR }}\plugins\multimedia" -Destination "dist\multimedia" -Recurse -Force
           }
