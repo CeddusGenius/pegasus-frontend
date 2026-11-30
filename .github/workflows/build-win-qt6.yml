@@ -1,11 +1,16 @@
 name: Build Windows Qt6
 
 on:
+  push:
+    branches:
+      - qt6_v2
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -13,25 +18,29 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Qt 6
+      - name: Install Qt 6.8.3 & OpenSSL 3
+        id: install-qt
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.3'
           host: 'windows'
           target: 'desktop'
           arch: 'win64_msvc2022_64'
-          modules: 'qtmultimedia qtshadertools qtsvg'
+          modules: 'qtmultimedia qtshadertools qtsvg qt5compat'
+          tools: 'tools_openssl3_x64'
 
       - name: Download SDL2
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          Invoke-WebRequest -Uri "https://github.com" -OutFile "SDL2.zip"
-          Expand-Archive -Path "SDL2.zip" -DestinationPath "C:\SDL2"
+          gh release download release-2.32.10 --repo libsdl-org/SDL --pattern "SDL2-devel-2.32.10-VC.zip"
+          Expand-Archive -Path "SDL2-devel-2.32.10-VC.zip" -DestinationPath "C:\SDL2"
 
       - name: Configure CMake
         shell: pwsh
         run: |
-          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="C:\SDL2\SDL2-2.30.11"
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="${{ env.QT_ROOT_DIR }};C:\SDL2\SDL2-2.32.10"
 
       - name: Build Pegasus
         shell: pwsh
@@ -42,12 +51,22 @@ jobs:
         shell: pwsh
         run: |
           mkdir dist
+          mkdir dist\config
+          mkdir dist\config\themes
           Copy-Item "build\src\app\Release\pegasus-fe.exe" -Destination "dist\"
-          Copy-Item "C:\SDL2\SDL2-2.30.11\lib\x64\SDL2.dll" -Destination "dist\"
-          windeployqt.exe --qmldir src\frontend dist\pegasus-fe.exe
+          Copy-Item "C:\SDL2\SDL2-2.32.10\lib\x64\SDL2.dll" -Destination "dist\"
+          Copy-Item "LICENSE.md" -Destination "dist\"
+          Copy-Item "README.md" -Destination "dist\"
+          Copy-Item -Path "src\themes\pegasus-theme-grid" -Destination "dist\config\themes\" -Recurse
+          New-Item -Path "dist\portable.txt" -ItemType File
+          & "${{ env.QT_ROOT_DIR }}\bin\windeployqt.exe" --qmldir src\frontend --qmldir src\themes dist\pegasus-fe.exe
+          $qtBaseDir = Split-Path -Parent (Split-Path -Parent $env:QT_ROOT_DIR)
+          Copy-Item -Path "$qtBaseDir\Tools\OpenSSLv3\Win_x64\bin\libcrypto-3-x64.dll" -Destination "dist\"
+          Copy-Item -Path "$qtBaseDir\Tools\OpenSSLv3\Win_x64\bin\libssl-3-x64.dll" -Destination "dist\"
+          Compress-Archive -Path "dist\*" -DestinationPath "pegasus-fe-win64-qt6.zip" -Force
 
       - name: Upload Windows Build
         uses: actions/upload-artifact@v4
         with:
           name: pegasus-fe-win64-qt6
-          path: dist/
+          path: pegasus-fe-win64-qt6.zip
