@@ -27,11 +27,6 @@ jobs:
           target: 'desktop'
           arch: 'win64_msvc2019_64'
 
-      - name: Install OpenSSL 1.1.1
-        shell: pwsh
-        run: |
-          choco install openssl.light --version=1.1.1.2100 -y --no-progress
-
       - name: Download SDL2
         shell: pwsh
         env:
@@ -66,8 +61,16 @@ jobs:
           if (!(Test-Path "dist\QtGraphicalEffects")) {
             Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\QtGraphicalEffects" -Destination "dist\QtGraphicalEffects" -Recurse
           }
-          Copy-Item -Path "C:\Program Files\OpenSSL-Win64\bin\libcrypto-1_1-x64.dll" -Destination "dist\"
-          Copy-Item -Path "C:\Program Files\OpenSSL-Win64\bin\libssl-1_1-x64.dll" -Destination "dist\"
+          $cryptoDll = Get-ChildItem -Path "C:\Program Files\Git", "C:\Strawberry", "C:\msys64" -Filter "libcrypto-1_1-x64.dll" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          $sslDll = Get-ChildItem -Path "C:\Program Files\Git", "C:\Strawberry", "C:\msys64" -Filter "libssl-1_1-x64.dll" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if ($cryptoDll -and $sslDll) {
+            Copy-Item -Path $cryptoDll.FullName -Destination "dist\"
+            Copy-Item -Path $sslDll.FullName -Destination "dist\"
+          } else {
+            choco install openssl1.1.1 -y --no-progress
+            Copy-Item -Path "C:\Program Files\OpenSSL-Win64\bin\libcrypto-1_1-x64.dll" -Destination "dist\"
+            Copy-Item -Path "C:\Program Files\OpenSSL-Win64\bin\libssl-1_1-x64.dll" -Destination "dist\"
+          }
           Compress-Archive -Path "dist\*" -DestinationPath "pegasus-fe-win64-qt5.zip" -Force
 
       - name: Publish GitHub Release
