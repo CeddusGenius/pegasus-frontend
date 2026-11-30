@@ -16,13 +16,16 @@
 
 
 import "qrc:/qmlutils" as PegasusUtils
-import QtQuick 2.8
+import QtQuick 2.15
+import QtQuick.Window 2.15
 
 
 FocusScope {
     id: root
 
-    width: vpx(350)
+    readonly property bool isLowRes: Window.height <= 300
+
+    width: isLowRes ? Math.min(parent.width * 0.45, 150) : vpx(350)
     height: parent.height
     visible: x < parent.width && 0 < x + width
     enabled: focus
@@ -61,7 +64,7 @@ FocusScope {
     Column {
         width: parent.width
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: vpx(30)
+        anchors.bottomMargin: root.isLowRes ? 10 : vpx(30)
 
         PrimaryMenuItem {
             id: mbSettings
