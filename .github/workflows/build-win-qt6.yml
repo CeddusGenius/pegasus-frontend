@@ -60,6 +60,16 @@ jobs:
           Copy-Item -Path "src\themes\pegasus-theme-grid" -Destination "dist\config\themes\" -Recurse
           New-Item -Path "dist\portable.txt" -ItemType File
           & "${{ env.QT_ROOT_DIR }}\bin\windeployqt.exe" --qmldir src\frontend --qmldir src\themes dist\pegasus-fe.exe
+          if (!(Test-Path "dist\qml\QtMultimedia") -and !(Test-Path "dist\QtMultimedia")) {
+            Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\QtMultimedia" -Destination "dist\QtMultimedia" -Recurse
+          }
+          if (!(Test-Path "dist\qml\Qt5Compat") -and !(Test-Path "dist\Qt5Compat")) {
+            Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\Qt5Compat" -Destination "dist\Qt5Compat" -Recurse
+          }
+          Copy-Item -Path "${{ env.QT_ROOT_DIR }}\bin\Qt6Multimedia*.dll" -Destination "dist\" -Force
+          if (Test-Path "${{ env.QT_ROOT_DIR }}\plugins\multimedia") {
+            Copy-Item -Path "${{ env.QT_ROOT_DIR }}\plugins\multimedia" -Destination "dist\multimedia" -Recurse -Force
+          }
           $qtBaseDir = Split-Path -Parent (Split-Path -Parent $env:QT_ROOT_DIR)
           Copy-Item -Path "$qtBaseDir\Tools\OpenSSLv3\Win_x64\bin\libcrypto-3-x64.dll" -Destination "dist\"
           Copy-Item -Path "$qtBaseDir\Tools\OpenSSLv3\Win_x64\bin\libssl-3-x64.dll" -Destination "dist\"
