@@ -12,7 +12,7 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with this program. If not, see <http://www.gnu.org/licenses/>.
+// along with this program. If not, see <http://gnu.org>.
 
 
 import "common"
@@ -24,6 +24,8 @@ import Qt.labs.qmlmodels 1.0
 
 FocusScope {
     id: root
+
+    readonly property bool isLowRes: root.height <= 300
 
     signal close
     signal openKeySettings
@@ -224,20 +226,20 @@ FocusScope {
         model: optionList
         delegate: optionDelegates
 
-        width: root.width * 0.7
+        width: root.isLowRes ? root.width * 0.94 : root.width * 0.7
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: header.bottom
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: header.height
+        anchors.bottomMargin: root.isLowRes ? 4 : header.height
 
         displayMarginBeginning: header.height
-        displayMarginEnd: header.height
+        displayMarginEnd: root.isLowRes ? 4 : header.height
 
         focus: true
         highlightRangeMode: ListView.ApplyRange
         highlightMoveDuration: 150
-        preferredHighlightBegin: height * 0.3
-        preferredHighlightEnd: height * 0.7
+        preferredHighlightBegin: height * (root.isLowRes ? 0.2 : 0.3)
+        preferredHighlightEnd: height * (root.isLowRes ? 0.8 : 0.7)
 
         section.property: "section"
         section.delegate: sectionTitle
@@ -288,14 +290,12 @@ FocusScope {
 
         onClose: options.focus = true
         onSelect: Internal.settings.hideDelayAfterLaunch = hideDelayModel.get(index).value
-    }
+}
     MultivalueBox {
         id: themeBox
         z: 3
-
         model: Internal.settings.themes
         index: Internal.settings.themes.currentIndex
-
         onClose: options.focus = true
         onSelect: Internal.settings.themes.currentIndex = index
     }
