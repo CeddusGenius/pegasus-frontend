@@ -15,18 +15,23 @@
 // along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
-import QtQuick 2.6
+import QtQuick 2.15
+import QtQuick.Window 2.15
 
 
 Text {
+    readonly property bool isLowRes: Window.height <= 300
     property bool first: false
 
     color: "#bbb"
 
-    font.pixelSize: vpx(22)
+    font.pixelSize: isLowRes ? 9 : vpx(22)
     font.family: globalFonts.sans
     font.capitalization: Font.AllUppercase
-    font.italic: true
+    font.italic: !isLowRes
+    renderType: isLowRes ? Text.NativeRendering : Text.QtRendering
 
-    topPadding: font.pixelSize * (first ? 0.25 : 2.25)
+    leftPadding: isLowRes ? 8 : 0
+    topPadding: isLowRes ? (first ? 4 : 10) : font.pixelSize * (first ? 0.25 : 2.25)
+    bottomPadding: isLowRes ? 2 : 0
 }
