@@ -15,28 +15,31 @@
 // along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
-import QtQuick 2.7
+import QtQuick 2.15
+import QtQuick.Window 2.15
 
 
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: Window.height <= 300
+
     property alias label: label.text
     property alias desc: description.text
     property alias checked: toggle.checked
 
-    property int fontSize: vpx(22)
-    property int horizontalPadding: vpx(30)
+    property int fontSize: isLowRes ? 9 : vpx(22)
+    property int horizontalPadding: isLowRes ? 8 : vpx(30)
 
     width: parent.width
-    height: labelContainer.height + fontSize * 1.25
+    height: labelContainer.height + (isLowRes ? 10 : fontSize * 1.25)
     opacity: enabled ? 1.0 : 0.25
 
     Rectangle {
         id: underline
 
         width: parent.width
-        height: vpx(3)
+        height: isLowRes ? 2 : vpx(3)
         anchors.bottom: parent.bottom
 
         color: "#3aa"
@@ -49,10 +52,10 @@ FocusScope {
             left: parent.left; leftMargin: horizontalPadding
             verticalCenter: parent.verticalCenter
         }
-        width: parent.width * 0.75 - horizontalPadding
+        width: parent.width * (root.isLowRes ? 0.78 : 0.75) - horizontalPadding
 
-        spacing: fontSize * 0.25
-        height: label.height + (description.text ? spacing + description.height : 0)
+        spacing: root.isLowRes ? 2 : fontSize * 0.25
+        height: label.height + (description.visible ? spacing + description.height : 0)
 
 
         Text {
@@ -61,14 +64,19 @@ FocusScope {
             color: "#eee"
             font.pixelSize: fontSize
             font.family: globalFonts.sans
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
+            width: parent.width
+            wrapMode: Text.WordWrap
         }
 
         Text {
             id: description
 
+            visible: text !== ""
             color: "#999"
-            font.pixelSize: fontSize * 0.8
+            font.pixelSize: root.isLowRes ? 8 : fontSize * 0.8
             font.family: globalFonts.sans
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
             anchors.left: parent.left
             anchors.right: parent.right
@@ -85,7 +93,7 @@ FocusScope {
         anchors.rightMargin: horizontalPadding
         anchors.verticalCenter: parent.verticalCenter
 
-        height: fontSize * 1.15
+        height: root.isLowRes ? 14 : fontSize * 1.15
     }
 
     MouseArea {
