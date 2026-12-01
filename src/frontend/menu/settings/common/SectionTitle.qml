@@ -25,7 +25,7 @@ Text {
 
     color: "#bbb"
 
-    font.pixelSize: isLowRes ? 9 : vpx(22)
+    font.pixelSize: isLowRes ? 8 : vpx(22)
     font.family: globalFonts.sans
     font.capitalization: Font.AllUppercase
     font.italic: !isLowRes
