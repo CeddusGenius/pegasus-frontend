@@ -22,7 +22,7 @@ import QtQuick.Window 2.15
 Rectangle {
     id: root
 
-    readonly property bool isLowRes: Window.height <= 300
+    readonly property bool isLowRes: appWindow.height <= 300
 
     property color activeColor
     property color inactiveColor
