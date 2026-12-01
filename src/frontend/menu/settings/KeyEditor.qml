@@ -25,6 +25,8 @@ import QtQuick.Window 2.2
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     signal close
 
     anchors.fill: parent
@@ -58,9 +60,9 @@ FocusScope {
 
     KeyEditorResetButton {
         anchors.bottom: header.bottom
-        anchors.bottomMargin: vpx(16)
-        anchors.right: header.horizontalCenter
-        anchors.rightMargin: header.width * -0.4
+        anchors.bottomMargin: root.isLowRes ? 4 : vpx(16)
+        anchors.right: root.isLowRes ? header.right : header.horizontalCenter
+        anchors.rightMargin: root.isLowRes ? 8 : header.width * -0.4
         z: 2
 
         KeyNavigation.down: content
@@ -71,10 +73,10 @@ FocusScope {
         id: content
 
         anchors.top: header.bottom
-        anchors.topMargin: vpx(30)
+        anchors.topMargin: root.isLowRes ? 8 : vpx(30)
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        width: parent.width * 0.5
+        width: root.isLowRes ? parent.width * 0.94 : parent.width * 0.5
 
         focus: true
 
@@ -94,7 +96,7 @@ FocusScope {
             onDelKey: Internal.settings.keyEditor.deleteKeyCode(eventId, keyCode)
         }
 
-        spacing: vpx(15)
+        spacing: root.isLowRes ? 6 : vpx(15)
         displayMarginBeginning: header.height + anchors.topMargin
         highlightMoveDuration: 150
         highlightRangeMode: ListView.ApplyRange
