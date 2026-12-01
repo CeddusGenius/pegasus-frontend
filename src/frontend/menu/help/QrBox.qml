@@ -21,13 +21,15 @@ import QtQuick 2.6
 Rectangle {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias url: mUrl.text
     property alias image: mImage.source
 
     color: mouse.containsMouse ? border.color : "transparent"
     border.color: "#007878"
-    border.width: vpx(2)
-    radius: vpx(8)
+    border.width: isLowRes ? 1 : vpx(2)
+    radius: isLowRes ? 4 : vpx(8)
 
     width: row.width
     height: row.height
@@ -66,12 +68,12 @@ Rectangle {
             id: mUrl
 
             color: "#eee"
-            font.pixelSize: vpx(18)
+            font.pixelSize: isLowRes ? 8 : vpx(18)
             font.family: global.fonts.mono
 
-            height: font.pixelSize * 5
+            height: isLowRes ? 44 : font.pixelSize * 5
             verticalAlignment: Text.AlignVCenter
-            leftPadding: font.pixelSize * 1.5
+            leftPadding: isLowRes ? 8 : font.pixelSize * 1.5
             rightPadding: leftPadding
         }
     }
