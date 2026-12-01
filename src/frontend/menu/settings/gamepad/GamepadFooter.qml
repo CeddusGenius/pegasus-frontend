@@ -20,14 +20,16 @@ import QtQuick 2.0
 Item {
     id: footer
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.bottom: parent.bottom
-    height: vpx(50)
+    height: isLowRes ? 20 : vpx(50)
 
     Rectangle {
         width: parent.width * 0.97
-        height: vpx(1)
+        height: isLowRes ? 1 : vpx(1)
         color: "#777"
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
@@ -35,18 +37,20 @@ Item {
 
     Row {
         anchors.right: parent.right
-        anchors.rightMargin: parent.width * 0.08
+        anchors.rightMargin: footer.isLowRes ? 8 : parent.width * 0.08
         anchors.verticalCenter: parent.verticalCenter
+        spacing: footer.isLowRes ? 4 : 0
 
         Item {
-            height: label.height
+            height: footer.isLowRes ? 12 : label.height
             width: height
+            anchors.verticalCenter: parent.verticalCenter
 
             Image {
                 source: "qrc:/frontend/assets/gamepad/x360/b.png"
 
                 anchors.fill: parent
-                anchors.margins: parent.height * 0.1
+                anchors.margins: footer.isLowRes ? 0 : parent.height * 0.1
                 anchors.verticalCenter: parent.verticalCenter
                 fillMode: Image.PreserveAspectFit
             }
@@ -59,11 +63,13 @@ Item {
             color: "#777"
 
             font.family: global.fonts.condensed
-            font.pixelSize: vpx(22)
+            font.pixelSize: footer.isLowRes ? 8 : vpx(22)
             font.capitalization: Font.AllUppercase
+            renderType: footer.isLowRes ? Text.NativeRendering : Text.QtRendering
 
-            lineHeight: 1.5
+            lineHeight: footer.isLowRes ? 1.0 : 1.5
             verticalAlignment: Text.AlignVCenter
+            anchors.verticalCenter: parent.verticalCenter
         }
     }
 }
