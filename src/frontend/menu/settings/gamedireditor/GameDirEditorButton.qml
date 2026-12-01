@@ -21,6 +21,8 @@ import QtQuick 2.6
 Item {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property color color
     property string icon
 
@@ -28,8 +30,8 @@ Item {
 
     signal pressed
 
-    width: vpx(80)
-    height: width * 1.5
+    width: isLowRes ? 28 : vpx(80)
+    height: isLowRes ? 36 : width * 1.5
 
     Keys.onPressed: {
         if (api.keys.isAccept(event) && !event.isAutoRepeat) {
@@ -41,7 +43,7 @@ Item {
 
     Rectangle {
         color: root.color
-        radius: vpx(5)
+        radius: isLowRes ? 4 : vpx(5)
         anchors.fill: parent
         opacity: root.highlighted ? 1.0 : 0.7
     }
@@ -49,7 +51,7 @@ Item {
     Text {
         text: root.icon
         font.family: globalFonts.sans
-        font.pixelSize: root.width * 0.45
+        font.pixelSize: root.isLowRes ? 16 : root.width * 0.45
         font.bold: true
         color: "#eee"
         anchors.centerIn: parent
