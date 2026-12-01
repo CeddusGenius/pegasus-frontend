@@ -21,12 +21,14 @@ import QtQuick 2.0
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias title: titleText.text
     property alias message: messageText.text
     property alias symbol: symbolText.text
 
-    property int textSize: vpx(20)
-    property int titleTextSize: vpx(22)
+    property int textSize: isLowRes ? 8 : vpx(20)
+    property int titleTextSize: isLowRes ? 8 : vpx(22)
 
     signal accept()
     signal cancel()
@@ -63,7 +65,7 @@ FocusScope {
     Column {
         id: dialogBox
 
-        width: parent.height * 0.66
+        width: isLowRes ? Math.min(260, parent.width - 24) : parent.height * 0.66
         anchors.centerIn: parent
         scale: 0.5
 
@@ -73,7 +75,7 @@ FocusScope {
         Rectangle {
             id: titleBar
             width: parent.width
-            height: root.titleTextSize * 2.25
+            height: isLowRes ? 20 : root.titleTextSize * 2.25
             color: "#333"
 
             Text {
@@ -82,9 +84,12 @@ FocusScope {
                 anchors {
                     verticalCenter: parent.verticalCenter
                     left: parent.left
-                    leftMargin: root.titleTextSize * 0.75
+                    leftMargin: isLowRes ? 8 : root.titleTextSize * 0.75
+                    right: symbolText.left
+                    rightMargin: isLowRes ? 6 : root.titleTextSize * 0.5
                 }
 
+                elide: Text.ElideRight
                 color: "#eee"
                 font {
                     bold: true
@@ -99,7 +104,7 @@ FocusScope {
                 anchors {
                     verticalCenter: parent.verticalCenter
                     right: parent.right
-                    rightMargin: root.titleTextSize * 0.75
+                    rightMargin: isLowRes ? 8 : root.titleTextSize * 0.75
                 }
 
                 color: "#6ff"
@@ -115,14 +120,14 @@ FocusScope {
         // text area
         Rectangle {
             width: parent.width
-            height: messageText.height + 3 * root.textSize
+            height: messageText.height + (isLowRes ? 20 : 3 * root.textSize)
             color: "#555"
 
             Text {
                 id: messageText
 
                 anchors.centerIn: parent
-                width: parent.width - 2 * root.textSize
+                width: parent.width - (isLowRes ? 16 : 2 * root.textSize)
 
                 wrapMode: Text.WordWrap
                 horizontalAlignment: Text.AlignHCenter
@@ -138,13 +143,13 @@ FocusScope {
         // button row
         Row {
             width: parent.width
-            height: root.textSize * 2
+            height: isLowRes ? 20 : root.textSize * 2
 
             Rectangle {
                 id: okButton
 
                 width: parent.width * 0.5
-                height: root.textSize * 2.25
+                height: isLowRes ? 20 : root.textSize * 2.25
                 color: (focus || okMouseArea.containsMouse) ? "#3c4" : "#666"
 
                 Keys.onPressed: {
@@ -179,7 +184,7 @@ FocusScope {
                 focus: true
 
                 width: parent.width * 0.5
-                height: root.textSize * 2.25
+                height: isLowRes ? 20 : root.textSize * 2.25
                 color: (focus || cancelMouseArea.containsMouse) ? "#f43" : "#666"
 
                 KeyNavigation.left: okButton
