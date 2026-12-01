@@ -20,20 +20,22 @@ import QtQuick 2.15
 Item {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property string icon
     property string label
     property string mapping
     property bool highlighted
 
-    readonly property int textSizePx: vpx(24)
-    readonly property int imagePadding: height * 0.1
-    readonly property int horizontalPadding: vpx(20)
+    readonly property int textSizePx: isLowRes ? 8 : vpx(24)
+    readonly property int imagePadding: isLowRes ? 2 : height * 0.1
+    readonly property int horizontalPadding: isLowRes ? 4 : vpx(20)
     readonly property color textColor: "#eee"
 
     signal selected
 
     width: ListView.view.width
-    height: vpx(48)
+    height: isLowRes ? 18 : vpx(48)
 
 
     Keys.onPressed: {
@@ -49,6 +51,9 @@ Item {
 
         anchors.left: parent.left
         anchors.leftMargin: root.horizontalPadding
+        anchors.right: mappingText.left
+        anchors.rightMargin: root.isLowRes ? 4 : root.imagePadding
+        clip: true
 
         Item {
             height: parent.height
@@ -69,6 +74,7 @@ Item {
             text: root.label
             font.family: globalFonts.condensed
             font.pixelSize: root.textSizePx
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
             leftPadding: root.imagePadding
             anchors.verticalCenter: parent.verticalCenter
@@ -76,10 +82,13 @@ Item {
     }
 
     Text {
+        id: mappingText
+
         color: root.textColor
         text: root.mapping
         font.family: globalFonts.condensed
         font.pixelSize: root.textSizePx
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
         anchors.right: parent.right
         anchors.rightMargin: root.horizontalPadding + root.imagePadding
