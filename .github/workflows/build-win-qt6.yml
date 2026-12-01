@@ -24,6 +24,11 @@ jobs:
           git submodule sync
           git submodule update --remote src/themes/pegasus-theme-grid
 
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Install Qt 6.8.3 & OpenSSL 3
         id: install-qt
         uses: jurplel/install-qt-action@v4
