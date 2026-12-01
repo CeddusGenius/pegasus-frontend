@@ -43,7 +43,8 @@ Window {
     FontLoader { id: monoFont; source: "/fonts/RobotoMono-Regular.ttf" }
     FontLoader { id: condensedFont; source: "/fonts/RobotoCondensed-Regular.ttf" }
     FontLoader { id: condensedBoldFont; source: "/fonts/RobotoCondensed-Bold.ttf" }
-    FontLoader { id: pixelFont; source: "qrc:/frontend/assets/PixeloidSans.ttf" }
+    FontLoader { id: pixelFont; source: "/fonts/PixeloidSans.ttf" }
+    FontLoader { id: pixelBoldFont; source: "/fonts/PixeloidSans-Bold.ttf" }
 
 
     // a globally avalable utility object
@@ -53,12 +54,14 @@ Window {
         readonly property real winScale: Math.min(width / 1280.0, height / 720.0)
         readonly property string activePixelFont: pixelFont.status === FontLoader.Ready
                                                   ? pixelFont.name : sansFont.name
+        readonly property string activePixelBoldFont: pixelBoldFont.status === FontLoader.Ready
+                                                      ? pixelBoldFont.name : activePixelFont
 
         property QtObject fonts: QtObject {
             readonly property string sans: appWindow.isLowRes ? global.activePixelFont : sansFont.name
-            readonly property string sansBold: appWindow.isLowRes ? global.activePixelFont : sansBoldFont.name
+            readonly property string sansBold: appWindow.isLowRes ? global.activePixelBoldFont : sansBoldFont.name
             readonly property string condensed: appWindow.isLowRes ? global.activePixelFont : condensedFont.name
-            readonly property string condensedBold: appWindow.isLowRes ? global.activePixelFont : condensedBoldFont.name
+            readonly property string condensedBold: appWindow.isLowRes ? global.activePixelBoldFont : condensedBoldFont.name
             readonly property string mono: monoFont.name
         }
     }
