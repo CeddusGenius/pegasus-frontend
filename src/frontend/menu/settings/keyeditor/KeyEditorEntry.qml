@@ -21,6 +21,8 @@ import QtQuick 2.6
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property int eventId
 
     signal editKey(int eventId, int keyCode)
@@ -28,8 +30,8 @@ FocusScope {
     signal delKey(int eventId, int keyCode)
 
     readonly property bool parentFocus: ListView.view.focus
-    readonly property int textSize: vpx(18)
-    readonly property int textBoxHeight: textSize * 2
+    readonly property int textSize: isLowRes ? 8 : vpx(18)
+    readonly property int textBoxHeight: isLowRes ? 16 : textSize * 2
     readonly property var entries: [{
             name: qsTr("Accept/Select") + api.tr,
             keys: api.keys.accept,
@@ -90,10 +92,14 @@ FocusScope {
             font.pixelSize: root.textSize
             font.family: globalFonts.sans
             font.bold: (root.focus && root.parentFocus)
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
+            width: parent.width
             height: root.textBoxHeight
             verticalAlignment: Text.AlignVCenter
-            leftPadding: vpx(8)
+            leftPadding: root.isLowRes ? 4 : vpx(8)
+            rightPadding: leftPadding
+            elide: Text.ElideRight
         }
     }
 
@@ -106,7 +112,7 @@ FocusScope {
         width: parent.width * 0.5
         height: model.length * (root.textBoxHeight + spacing)
         anchors.right: parent.right
-        spacing: vpx(4)
+        spacing: root.isLowRes ? 2 : vpx(4)
 
         model: entries[root.eventId].keys
         delegate: keyDelegate
@@ -153,7 +159,7 @@ FocusScope {
                 id: delBtn
                 anchors.right: parent.right
                 height: parent.height
-                width: height * 0.75
+                width: root.isLowRes ? 14 : height * 0.75
 
                 color: "#d88"
                 text: "\u2212" // minus
@@ -167,8 +173,8 @@ FocusScope {
 
         readonly property real heightScale: keyList.hasKeys ? 0.75 : 1.0
 
-        width: keyList.width - root.textBoxHeight * 0.75 - keyList.spacing
-        height: root.textBoxHeight * heightScale
+        width: keyList.width - (root.isLowRes ? 14 : root.textBoxHeight * 0.75) - keyList.spacing
+        height: root.isLowRes ? 14 : root.textBoxHeight * heightScale
         anchors.top: keyList.bottom
         anchors.left: parent.horizontalCenter
 
@@ -182,3 +188,4 @@ FocusScope {
         KeyNavigation.up: keyList.hasKeys ? keyList : null
     }
 }
+
