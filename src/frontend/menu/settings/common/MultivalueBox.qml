@@ -27,7 +27,7 @@ FocusScope {
     property alias model: list.model
     property alias index: list.currentIndex
 
-    readonly property int textSize: isLowRes ? 9 : vpx(22)
+    readonly property int textSize: isLowRes ? 8 : vpx(22)
     readonly property int itemHeight: isLowRes ? 20 : 2.25 * textSize
 
     signal close
