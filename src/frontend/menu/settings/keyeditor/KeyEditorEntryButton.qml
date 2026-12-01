@@ -19,6 +19,8 @@ import QtQuick 2.0
 
 
 Item {
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias text: label.text
     property alias color: bgRect.color
     signal pressed
@@ -48,7 +50,11 @@ Item {
         id: label
         color: "#eee"
         font.family: globalFonts.sans
-        font.pixelSize: root.textSize
+        font.pixelSize: isLowRes ? 8 : root.textSize
+        renderType: isLowRes ? Text.NativeRendering : Text.QtRendering
+        width: parent.width - (isLowRes ? 4 : 8)
+        horizontalAlignment: Text.AlignHCenter
+        elide: Text.ElideRight
         anchors.centerIn: parent
     }
 }
