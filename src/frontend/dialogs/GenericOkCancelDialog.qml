@@ -85,8 +85,8 @@ FocusScope {
                     verticalCenter: parent.verticalCenter
                     left: parent.left
                     leftMargin: isLowRes ? 8 : root.titleTextSize * 0.75
-                    right: symbolText.left
-                    rightMargin: isLowRes ? 6 : root.titleTextSize * 0.5
+                    right: symbolText.visible ? symbolText.left : parent.right
+                    rightMargin: isLowRes ? 8 : root.titleTextSize * 0.5
                 }
 
                 elide: Text.ElideRight
@@ -101,6 +101,8 @@ FocusScope {
             Text {
                 id: symbolText
 
+                visible: !root.isLowRes && text !== ""
+
                 anchors {
                     verticalCenter: parent.verticalCenter
                     right: parent.right
@@ -114,6 +116,7 @@ FocusScope {
                     family: globalFonts.sans
                 }
             }
+
         }
 
 
