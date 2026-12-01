@@ -26,7 +26,7 @@ FocusScope {
 
     property alias label: label.text
 
-    readonly property int fontSize: isLowRes ? 9 : vpx(22)
+    readonly property int fontSize: isLowRes ? 8 : vpx(22)
     readonly property int horizontalPadding: isLowRes ? 8 : vpx(30)
 
     signal activate()
