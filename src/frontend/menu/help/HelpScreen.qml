@@ -30,7 +30,8 @@ MenuScreen {
         }
     }
 
-    readonly property int bodyFontSize: vpx(18)
+    readonly property bool isLowRes: appWindow.height <= 300
+    readonly property int bodyFontSize: isLowRes ? 8 : vpx(18)
 
 
     PegasusUtils.HorizontalSwipeArea {
@@ -56,7 +57,7 @@ MenuScreen {
 
         Column {
             id: content
-            width: vpx(800)
+            width: isLowRes ? Math.min(vpx(800), root.width - bodyFontSize * 2) : vpx(800)
 
             Column {
                 id: about
@@ -77,6 +78,8 @@ MenuScreen {
                     font.family: globalFonts.sans
                     lineHeight: 1.25
                     padding: bodyFontSize
+                    width: parent.width
+                    wrapMode: Text.WordWrap
                 }
             }
 
@@ -95,6 +98,8 @@ MenuScreen {
                     font.family: globalFonts.sans
                     lineHeight: 1.25
                     padding: bodyFontSize
+                    width: parent.width
+                    wrapMode: Text.WordWrap
                 }
                 QrBox {
                     url: "pegasus-frontend.org/docs"
@@ -112,7 +117,7 @@ MenuScreen {
                 width: parent.width
 
                 readonly property color textColor: "#ccc"
-                readonly property int textSize: bodyFontSize * 0.85
+                readonly property int textSize: isLowRes ? 8 : bodyFontSize * 0.85
                 readonly property real textLineHeight: 1.2
 
 
@@ -138,7 +143,7 @@ MenuScreen {
 
                         width: parent.width
                         wrapMode: Text.WordWrap
-                        horizontalAlignment: Text.AlignJustify
+                        horizontalAlignment: isLowRes ? Text.AlignLeft : Text.AlignJustify
                     }
                     Text {
                         text: "This program is distributed in the hope that it will be useful, "
@@ -152,7 +157,7 @@ MenuScreen {
 
                         width: parent.width
                         wrapMode: Text.WordWrap
-                        horizontalAlignment: Text.AlignJustify
+                        horizontalAlignment: isLowRes ? Text.AlignLeft : Text.AlignJustify
                     }
                     Text {
                         text: "You should have received a copy of the full license along with this "
@@ -165,7 +170,7 @@ MenuScreen {
 
                         width: parent.width
                         wrapMode: Text.WordWrap
-                        horizontalAlignment: Text.AlignJustify
+                        horizontalAlignment: isLowRes ? Text.AlignLeft : Text.AlignJustify
                     }
                 }
                 Row {
@@ -178,7 +183,7 @@ MenuScreen {
 
                     Image {
                         source: "qrc:/frontend/assets/qt-logo.png"
-                        width: vpx(40)
+                        width: isLowRes ? 16 : vpx(40)
                         fillMode: Image.PreserveAspectFit
                     }
                     Text {
@@ -187,6 +192,8 @@ MenuScreen {
                         font.pixelSize: licenses.textSize
                         font.family: globalFonts.sans
 
+                        width: parent.width - (isLowRes ? 16 : vpx(40)) - parent.leftPadding * 2
+                        wrapMode: Text.WordWrap
                         anchors.verticalCenter: parent.verticalCenter
                         leftPadding: bodyFontSize * 0.75
                     }
@@ -200,24 +207,26 @@ MenuScreen {
                     rightPadding: qt.rightPadding
 
                     Item {
-                        width: vpx(40)
+                        width: isLowRes ? 16 : vpx(40)
                         height: width
 
                         Text {
                             text: "Aa"
                             color: licenses.textColor
-                            font.pixelSize: bodyFontSize * 1.7
+                            font.pixelSize: isLowRes ? 16 : bodyFontSize * 1.7
                             font.family: globalFonts.sans
                             font.bold: true
                             anchors.centerIn: parent
                         }
                     }
                     Text {
-                        text: "Uses Roboto fonts. Copyright \u00a9 Google Inc. All rights reserved."
+                        text: "Uses Roboto and Pixeloid Sans fonts. Copyright \u00a9 Google Inc. and GGBotNet. All rights reserved."
                         color: licenses.textColor
                         font.pixelSize: licenses.textSize
                         font.family: globalFonts.sans
 
+                        width: parent.width - (isLowRes ? 16 : vpx(40)) - parent.leftPadding * 2
+                        wrapMode: Text.WordWrap
                         anchors.verticalCenter: parent.verticalCenter
                         leftPadding: bodyFontSize * 0.75
                     }
@@ -234,7 +243,7 @@ MenuScreen {
 
                     width: parent.width
                     wrapMode: Text.WordWrap
-                    horizontalAlignment: Text.AlignJustify
+                    horizontalAlignment: isLowRes ? Text.AlignLeft : Text.AlignJustify
                     padding: bodyFontSize
                     topPadding: licenses.textSize * 2
                 }
