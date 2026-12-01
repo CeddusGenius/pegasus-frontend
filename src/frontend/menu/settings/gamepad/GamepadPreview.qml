@@ -18,6 +18,8 @@
 import QtQuick 2.0
 
 Image {
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property string currentField: ""
 
     readonly property var fieldPoints: {
@@ -46,26 +48,27 @@ Image {
     readonly property var verticalAxes: ['lsy', 'rsy']
     readonly property var horizontalAxes: ['lsx', 'rsx']
 
-    readonly property double currentPointX: currentField ? fieldPoints[currentField][0] * width : 0
-    readonly property double currentPointY: currentField ? fieldPoints[currentField][1] * height : 0
+    readonly property double currentPointX: currentField ? fieldPoints[currentField][0] * paintedWidth : 0
+    readonly property double currentPointY: currentField ? fieldPoints[currentField][1] * paintedHeight : 0
     readonly property bool currentFieldIsAxis: currentField && (horizontalAxes.includes(currentField) || verticalAxes.includes(currentField))
 
 
     source: "qrc:/frontend/assets/gamepad/preview.png"
     fillMode: Image.PreserveAspectFit
+    height: paintedHeight
 
 
     Rectangle {
         id: selectionCenter
 
         color: "#3cc"
-        width: vpx(20)
+        width: isLowRes ? 8 : vpx(20)
         height: width
         radius: width * 0.5
 
         visible: currentField
-        x: currentPointX - radius
-        y: currentPointY - radius
+        x: Math.round(currentPointX - radius)
+        y: Math.round(currentPointY - radius)
     }
 
     Rectangle {
@@ -73,11 +76,11 @@ Image {
 
         color: selectionCenter.color
         width: selectionCenter.width * 2
-        height: vpx(3)
+        height: isLowRes ? 2 : vpx(3)
 
         visible: currentFieldIsAxis
-        x: currentPointX - width / 2
-        y: currentPointY - height / 2
+        x: Math.round(currentPointX - width / 2)
+        y: Math.round(currentPointY - height / 2)
 
         transformOrigin: Item.Center
         rotation: verticalAxes.includes(currentField) ? 90 : 0
