@@ -20,6 +20,8 @@ import QtQuick 2.0
 Item {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property int deviceId: -1
     property int deviceField: -1
     property bool fieldIsAxis: false
@@ -95,9 +97,9 @@ Item {
     Rectangle {
         anchors.centerIn: parent
 
-        width: promptText.width + radius * 4
-        height: promptText.height + radius * 2
-        radius: vpx(10)
+        width: root.isLowRes ? Math.min(parent.width * 0.9, promptText.width + 24) : promptText.width + radius * 4
+        height: root.isLowRes ? promptText.height + 16 : promptText.height + radius * 2
+        radius: root.isLowRes ? 4 : vpx(10)
         color: "#444"
 
         Text {
@@ -111,7 +113,8 @@ Item {
             color: "#eee"
 
             font.family: globalFonts.sans
-            font.pixelSize: vpx(16)
+            font.pixelSize: root.isLowRes ? 8 : vpx(16)
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
             lineHeight: 1.25
 
             verticalAlignment: Text.AlignVCenter
