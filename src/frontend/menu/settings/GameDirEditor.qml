@@ -24,6 +24,8 @@ import QtQuick.Layouts 1.3
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property bool mSettingsChanged: false
 
     signal close
@@ -73,14 +75,14 @@ FocusScope {
     Rectangle {
         id: main
 
-        readonly property int borderSize: vpx(10)
+        readonly property int borderSize: root.isLowRes ? 6 : vpx(10)
 
-        height: parent.height * 0.8
-        width: Math.min(height * 1.5, parent.width)
+        height: parent.height * (root.isLowRes ? 0.92 : 0.8)
+        width: root.isLowRes ? parent.width * 0.94 : Math.min(height * 1.5, parent.width)
         anchors.centerIn: parent
 
         color: "#444"
-        radius: vpx(8)
+        radius: root.isLowRes ? 4 : vpx(8)
 
         MouseArea {
             anchors.fill: parent
@@ -93,13 +95,13 @@ FocusScope {
                      + "metadata.txt)\nin the following directories:") + api.tr
             color: "#eee"
             font.family: globalFonts.sans
-            font.pixelSize: vpx(18)
+            font.pixelSize: root.isLowRes ? 8 : vpx(18)
             lineHeight: 1.15
 
             anchors.top: parent.top
             anchors.left: parent.left
             anchors.right: parent.right
-            padding: font.pixelSize * lineHeight
+            padding: root.isLowRes ? 8 : font.pixelSize * lineHeight
 
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -138,8 +140,8 @@ FocusScope {
 
                     focus: true
                     highlightRangeMode: ListView.ApplyRange
-                    preferredHighlightBegin: height * 0.5 - vpx(18) * 1.25
-                    preferredHighlightEnd: height * 0.5 + vpx(18) * 1.25
+                    preferredHighlightBegin: height * 0.5 - (root.isLowRes ? 12 : vpx(18) * 1.25)
+                    preferredHighlightEnd: height * 0.5 + (root.isLowRes ? 12 : vpx(18) * 1.25)
                     highlightMoveDuration: 0
 
                     KeyNavigation.right: buttonAdd
@@ -181,7 +183,7 @@ FocusScope {
                 GameDirEditorButton {
                     id: buttonDel
 
-                    icon: "\u2212"
+                    icon: "-"
                     color: "#e43"
                     onPressed: {
                         Internal.settings.removeGameDirs(root.selectedIndices);
