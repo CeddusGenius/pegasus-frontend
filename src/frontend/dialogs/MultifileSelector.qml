@@ -21,10 +21,12 @@ import QtQuick 2.6
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property var game: null
 
-    readonly property int textSize: vpx(16)
-    readonly property int titleTextSize: vpx(18)
+    readonly property int textSize: isLowRes ? 8 : vpx(16)
+    readonly property int titleTextSize: isLowRes ? 8 : vpx(18)
 
     signal accept()
     signal cancel()
@@ -58,7 +60,7 @@ FocusScope {
     Column {
         id: dialogBox
 
-        width: parent.height * 0.66
+        width: isLowRes ? Math.min(260, parent.width - 24) : parent.height * 0.66
         anchors.centerIn: parent
         scale: 0.5
         Behavior on scale { NumberAnimation { duration: 125 } }
@@ -84,7 +86,7 @@ FocusScope {
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 wrapMode: Text.WordWrap
-                padding: font.pixelSize
+                padding: isLowRes ? 8 : font.pixelSize
             }
         }
 
@@ -97,7 +99,7 @@ FocusScope {
             ListView {
                 id: entryList
 
-                readonly property int itemHeight: root.textSize * 3
+                readonly property int itemHeight: isLowRes ? 20 : root.textSize * 3
                 readonly property int fullHeight: model.count * itemHeight
 
                 anchors.fill: parent
@@ -131,7 +133,15 @@ FocusScope {
 
                     Text {
                         id: label
-                        anchors.centerIn: parent
+                        anchors {
+                            verticalCenter: parent.verticalCenter
+                            left: parent.left
+                            leftMargin: isLowRes ? 8 : 12
+                            right: parent.right
+                            rightMargin: isLowRes ? 8 : 12
+                        }
+                        horizontalAlignment: Text.AlignHCenter
+                        elide: Text.ElideMiddle
                         text: modelData.name
                         color: "#eee"
                         font {
@@ -160,3 +170,4 @@ FocusScope {
         }
     ]
 }
+
