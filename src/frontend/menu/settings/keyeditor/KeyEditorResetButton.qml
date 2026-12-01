@@ -21,6 +21,8 @@ import QtQuick 2.0
 Rectangle {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     signal activated
 
     readonly property bool highlighted: mouseArea.containsMouse || focus
@@ -43,11 +45,11 @@ Rectangle {
     }
 
 
-    width: label.width + vpx(36)
-    height: label.height
-    radius: vpx(3)
+    width: label.width + (isLowRes ? 12 : vpx(36))
+    height: isLowRes ? 14 : label.height
+    radius: isLowRes ? 2 : vpx(3)
     color: root.highlighted ? root.colorHover : root.colorOff
-    border.width: root.highlighted ? 0 : vpx(1)
+    border.width: root.highlighted ? 0 : (isLowRes ? 1 : vpx(1))
     border.color: "#666"
 
     Rectangle {
@@ -63,8 +65,9 @@ Rectangle {
         text: qsTr("Reset") + api.tr
         color: "#eee"
         font.family: globalFonts.condensed
-        font.pixelSize: vpx(18)
-        lineHeight: 1.5
+        font.pixelSize: root.isLowRes ? 8 : vpx(18)
+        renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
+        lineHeight: root.isLowRes ? 1.0 : 1.5
         verticalAlignment: Text.AlignVCenter
         anchors.centerIn: parent
     }
@@ -106,3 +109,4 @@ Rectangle {
         root.activated();
     }
 }
+
