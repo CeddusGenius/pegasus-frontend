@@ -18,7 +18,8 @@
 import QtQuick 2.6
 
 Column {
-    readonly property int fontSize: vpx(30)
+    readonly property bool isLowRes: appWindow.height <= 300
+    readonly property int fontSize: isLowRes ? 16 : vpx(30)
 
     property alias text: title.text
 
@@ -34,13 +35,13 @@ Column {
         font.bold: true
 
         width: parent.width
-        topPadding: fontSize
-        bottomPadding: fontSize * 0.25
+        topPadding: isLowRes ? 10 : fontSize
+        bottomPadding: isLowRes ? 3 : fontSize * 0.25
     }
 
     Rectangle {
         width: parent.width
-        height: vpx(2)
+        height: isLowRes ? 1 : vpx(2)
         color: "#555"
     }
 }
