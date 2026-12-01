@@ -22,6 +22,8 @@ import Pegasus.FolderListModel 1.0
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     signal cancel
     signal pick(string dir_path)
 
@@ -64,10 +66,10 @@ FocusScope {
 
 
     Rectangle {
-        height: parent.height * 0.9
-        width: height * 1.5
+        height: parent.height * (root.isLowRes ? 0.94 : 0.9)
+        width: root.isLowRes ? parent.width * 0.96 : height * 1.5
         color: "#444"
-        radius: vpx(8)
+        radius: root.isLowRes ? 4 : vpx(8)
 
         anchors.centerIn: parent
 
@@ -79,15 +81,15 @@ FocusScope {
         Text {
             id: info
             text: qsTr("Select a collection file below (metadata.pegasus.txt or metadata.txt).\n"
-                     + "The directory of the file will then be added to the list.")
+                     + "The directory of the file will then be added to the list.") + api.tr
             color: "#ee4"
             font.family: globalFonts.sans
-            font.pixelSize: vpx(18)
+            font.pixelSize: root.isLowRes ? 8 : vpx(18)
             lineHeight: 1.15
 
             anchors.top: parent.top
             width: parent.width
-            padding: font.pixelSize
+            padding: root.isLowRes ? 6 : font.pixelSize
 
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -96,8 +98,8 @@ FocusScope {
         Item {
             anchors.top: info.bottom
             anchors.bottom: parent.bottom
-            width: parent.width - vpx(30)
-            anchors.bottomMargin: vpx(15)
+            width: parent.width - (root.isLowRes ? 12 : vpx(30))
+            anchors.bottomMargin: root.isLowRes ? 6 : vpx(15)
             anchors.horizontalCenter: parent.horizontalCenter
 
             Rectangle {
@@ -113,11 +115,11 @@ FocusScope {
 
                     color: "#bbb"
                     font.family: globalFonts.sans
-                    font.pixelSize: vpx(18)
+                    font.pixelSize: root.isLowRes ? 8 : vpx(18)
 
-                    lineHeight: 2.5
+                    lineHeight: root.isLowRes ? 2.0 : 2.5
                     verticalAlignment: Text.AlignVCenter
-                    leftPadding: font.pixelSize; rightPadding: leftPadding
+                    leftPadding: root.isLowRes ? 8 : font.pixelSize; rightPadding: leftPadding
                     elide: Text.ElideMiddle
                 }
             }
@@ -137,8 +139,8 @@ FocusScope {
 
                     focus: true
                     highlightRangeMode: ListView.ApplyRange
-                    preferredHighlightBegin: height * 0.5 - vpx(18) * 1.25
-                    preferredHighlightEnd: height * 0.5 + vpx(18) * 1.25
+                    preferredHighlightBegin: height * 0.5 - (root.isLowRes ? 10 : vpx(18) * 1.25)
+                    preferredHighlightEnd: height * 0.5 + (root.isLowRes ? 10 : vpx(18) * 1.25)
                     highlightMoveDuration: 0
                 }
             }
@@ -177,30 +179,29 @@ FocusScope {
                 source: isDir ? "qrc:/frontend/assets/dir-icon.png" : "";
 
                 fillMode: Image.PreserveAspectFit
-                height: parent.height * 0.75
+                height: root.isLowRes ? 12 : parent.height * 0.75
                 width: height
 
                 anchors.left: parent.left
-                anchors.leftMargin: parent.height * 0.5
-                anchors.top: parent.top
-                anchors.topMargin: parent.height * 0.08
+                anchors.leftMargin: root.isLowRes ? 6 : parent.height * 0.5
+                anchors.verticalCenter: parent.verticalCenter
             }
 
             Text {
                 id: label
                 text: name
                 verticalAlignment: Text.AlignVCenter
-                lineHeight: 2.5
+                lineHeight: root.isLowRes ? 2.2 : 2.5
 
                 color: "#eee"
                 font.bold: !isDir
                 font.family: globalFonts.sans
-                font.pixelSize: vpx(18)
+                font.pixelSize: root.isLowRes ? 8 : vpx(18)
 
                 anchors.left: icon.right
                 anchors.right: parent.right
-                leftPadding: parent.height * 0.25
-                rightPadding: parent.height * 0.5
+                leftPadding: root.isLowRes ? 6 : parent.height * 0.25
+                rightPadding: root.isLowRes ? 6 : parent.height * 0.5
                 elide: Text.ElideRight
             }
 
