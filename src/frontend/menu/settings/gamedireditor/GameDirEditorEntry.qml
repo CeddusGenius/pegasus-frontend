@@ -21,6 +21,8 @@ import QtQuick 2.6
 Rectangle {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     readonly property bool highlighted: ListView.view.focus
                                         && (ListView.isCurrentItem || mouseArea.containsMouse)
     property bool selected: false
@@ -49,16 +51,16 @@ Rectangle {
         id: label
         text: modelData
         verticalAlignment: Text.AlignVCenter
-        lineHeight: 2
+        lineHeight: root.isLowRes ? 2.2 : 2
 
         color: "#eee"
         font.family: globalFonts.sans
-        font.pixelSize: vpx(18)
+        font.pixelSize: root.isLowRes ? 8 : vpx(18)
 
         width: parent.width
-        leftPadding: parent.height * 0.5
+        leftPadding: root.isLowRes ? 8 : parent.height * 0.5
         rightPadding: leftPadding
-        elide: Text.ElideRight
+        elide: Text.ElideMiddle
     }
 
     MouseArea {
