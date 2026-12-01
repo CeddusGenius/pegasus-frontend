@@ -1,5 +1,7 @@
 <RCC>
     <qresource prefix="/">
+        <file>fonts/PixeloidSans-Bold.ttf</file>
+        <file>fonts/PixeloidSans.ttf</file>
         <file>fonts/RobotoCondensed-Bold.ttf</file>
         <file>fonts/RobotoCondensed-Regular.ttf</file>
         <file>fonts/RobotoMono-Regular.ttf</file>
