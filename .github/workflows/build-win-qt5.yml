@@ -61,15 +61,17 @@ jobs:
           if (!(Test-Path "dist\QtGraphicalEffects")) {
             Copy-Item -Path "${{ env.QT_ROOT_DIR }}\qml\QtGraphicalEffects" -Destination "dist\QtGraphicalEffects" -Recurse
           }
-          $cryptoDll = Get-ChildItem -Path "C:\Program Files\Git", "C:\Strawberry", "C:\msys64" -Filter "libcrypto-1_1-x64.dll" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-          $sslDll = Get-ChildItem -Path "C:\Program Files\Git", "C:\Strawberry", "C:\msys64" -Filter "libssl-1_1-x64.dll" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          $cryptoDll = Get-ChildItem -Path "C:\" -Filter "libcrypto-1_1-x64.dll" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          $sslDll = Get-ChildItem -Path "C:\" -Filter "libssl-1_1-x64.dll" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           if ($cryptoDll -and $sslDll) {
             Copy-Item -Path $cryptoDll.FullName -Destination "dist\"
             Copy-Item -Path $sslDll.FullName -Destination "dist\"
           } else {
-            choco install openssl1.1.1 -y --no-progress
-            Copy-Item -Path "C:\Program Files\OpenSSL-Win64\bin\libcrypto-1_1-x64.dll" -Destination "dist\"
-            Copy-Item -Path "C:\Program Files\OpenSSL-Win64\bin\libssl-1_1-x64.dll" -Destination "dist\"
+            Invoke-WebRequest -Uri "https://anaconda.org" -OutFile "openssl.tar.bz2"
+            mkdir openssl_tmp
+            tar -xf openssl.tar.bz2 -C openssl_tmp
+            Copy-Item -Path "openssl_tmp\Library\bin\libcrypto-1_1-x64.dll" -Destination "dist\"
+            Copy-Item -Path "openssl_tmp\Library\bin\libssl-1_1-x64.dll" -Destination "dist\"
           }
           Compress-Archive -Path "dist\*" -DestinationPath "pegasus-fe-win64-qt5.zip" -Force
 
