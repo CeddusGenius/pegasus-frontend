@@ -22,6 +22,8 @@ import QtQuick 2.6
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property bool mSettingsChanged: false
 
     signal close
@@ -64,11 +66,11 @@ FocusScope {
 
 
     Rectangle {
-        height: parent.height * 0.7
-        width: height
+        height: root.isLowRes ? parent.height * 0.85 : parent.height * 0.7
+        width: root.isLowRes ? parent.width * 0.85 : height
         color: "#444"
 
-        radius: vpx(8)
+        radius: root.isLowRes ? 4 : vpx(8)
 
         anchors.centerIn: parent
 
@@ -83,13 +85,14 @@ FocusScope {
             text: qsTr("When looking for games, Pegasus can use the following data sources, if enabled:") + api.tr
             color: "#eee"
             font.family: globalFonts.sans
-            font.pixelSize: vpx(18)
+            font.pixelSize: root.isLowRes ? 8 : vpx(18)
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
             lineHeight: 1.15
 
             anchors.top: parent.top
             anchors.horizontalCenter: parent.horizontalCenter
-            width: parent.width * 0.85
-            padding: font.pixelSize * lineHeight
+            width: parent.width * 0.9
+            padding: root.isLowRes ? 8 : font.pixelSize * lineHeight
 
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -99,14 +102,15 @@ FocusScope {
         Rectangle {
             anchors.top: info.bottom
             anchors.bottom: footer.top
-            width: parent.width - vpx(30)
+            width: parent.width - (root.isLowRes ? 16 : vpx(30))
             anchors.horizontalCenter: parent.horizontalCenter
             color: "#333"
 
             Text {
                 text: qsTr("(nothing on this platform)") + api.tr
                 font.family: globalFonts.sans
-                font.pixelSize: vpx(18)
+                font.pixelSize: root.isLowRes ? 8 : vpx(18)
+                renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
                 color: "#ccc"
 
                 width: parent.width * 0.88
@@ -127,8 +131,8 @@ FocusScope {
 
                 focus: true
                 highlightRangeMode: ListView.ApplyRange
-                preferredHighlightBegin: height * 0.5 - vpx(18) * 1.25
-                preferredHighlightEnd: height * 0.5 + vpx(18) * 1.25
+                preferredHighlightBegin: height * 0.5 - (root.isLowRes ? 10 : vpx(18) * 1.25)
+                preferredHighlightEnd: height * 0.5 + (root.isLowRes ? 10 : vpx(18) * 1.25)
                 highlightMoveDuration: 0
             }
         }
@@ -137,7 +141,7 @@ FocusScope {
             id: footer
 
             width: parent.width
-            height: vpx(15)
+            height: root.isLowRes ? 8 : vpx(15)
             anchors.bottom: parent.bottom
         }
     }
@@ -151,7 +155,7 @@ FocusScope {
                                                 && (ListView.isCurrentItem || mouseArea.containsMouse)
 
             width: parent.width
-            height: label.height
+            height: root.isLowRes ? 18 : label.height
 
             Rectangle {
                 anchors.fill: parent
@@ -163,25 +167,28 @@ FocusScope {
                 id: label
                 text: model.name
                 verticalAlignment: Text.AlignVCenter
-                lineHeight: 2.5
+                lineHeight: root.isLowRes ? 1.0 : 2.5
 
                 color: "#eee"
                 font.family: globalFonts.sans
-                font.pixelSize: vpx(18)
+                font.pixelSize: root.isLowRes ? 8 : vpx(18)
+                renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
-                width: parent.width
-                leftPadding: parent.height * 0.5
-                rightPadding: leftPadding
+                anchors.left: parent.left
+                anchors.right: onoff.left
+                anchors.rightMargin: root.isLowRes ? 6 : parent.height * 0.25
+                height: parent.height
+                leftPadding: root.isLowRes ? 6 : parent.height * 0.5
                 elide: Text.ElideRight
             }
 
             Switch {
                 id: onoff
                 anchors.right: parent.right
-                anchors.rightMargin: label.rightPadding
+                anchors.rightMargin: root.isLowRes ? 6 : label.height * 0.5
                 anchors.verticalCenter: parent.verticalCenter
 
-                height: label.font.pixelSize * 1.25
+                height: root.isLowRes ? 12 : label.font.pixelSize * 1.25
 
                 focus: true
                 checked: model.enabled
@@ -222,3 +229,4 @@ FocusScope {
         }
     }
 }
+
