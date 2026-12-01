@@ -27,6 +27,8 @@ import Qt.labs.qmlmodels 1.0
 FocusScope {
     id: root
 
+    readonly property bool isLowRes: appWindow.height <= 300
+
     readonly property var currentPad: gamepadView.model.get(gamepadView.currentIndex)
     readonly property url listArrow: "qrc:/frontend/assets/gamepad/list-arrow.png"
 
@@ -182,7 +184,8 @@ FocusScope {
             text: qsTr("No gamepads connected") + api.tr
             color: "#eee"
             font.family: global.fonts.condensed
-            font.pixelSize: vpx(30)
+            font.pixelSize: root.isLowRes ? 16 : vpx(30)
+            renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
 
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
@@ -194,7 +197,7 @@ FocusScope {
             id: leftContainer
 
             anchors.left: parent.left
-            anchors.leftMargin: parent.width * 0.08
+            anchors.leftMargin: root.isLowRes ? 8 : parent.width * 0.08
             anchors.right: parent.horizontalCenter
             anchors.verticalCenter: parent.verticalCenter
             height: childrenRect.height
@@ -206,7 +209,7 @@ FocusScope {
 
                 anchors.left: parent.left
                 anchors.right: parent.right
-                height: vpx(80)
+                height: root.isLowRes ? 22 : vpx(80)
                 clip: true
 
                 highlightRangeMode: ListView.ApplyRange
@@ -226,11 +229,12 @@ FocusScope {
                     verticalAlignment: Text.AlignVCenter
                     elide: Text.ElideRight
 
-                    leftPadding: vpx(26)
+                    leftPadding: root.isLowRes ? 8 : vpx(26)
                     rightPadding: leftPadding
 
                     font.family: global.fonts.condensed
-                    font.pixelSize: vpx(30)
+                    font.pixelSize: root.isLowRes ? 8 : vpx(30)
+                    renderType: root.isLowRes ? Text.NativeRendering : Text.QtRendering
                 }
 
                 Rectangle {
@@ -239,6 +243,7 @@ FocusScope {
                     z: -1
                     visible: parent.focus
                 }
+
             }
             Image {
                 source: listArrow
@@ -265,8 +270,8 @@ FocusScope {
             ListView {
                 id: fieldView
 
-                readonly property int itemHeight: vpx(48)
-                readonly property int visibleItems: 8
+                readonly property int itemHeight: root.isLowRes ? 18 : vpx(48)
+                readonly property int visibleItems: root.isLowRes ? 7 : 8
 
                 readonly property var localizedMappings: {
                     'h': QT_TR_NOOP("Hat %1"),
@@ -292,6 +297,7 @@ FocusScope {
 
                     return qsTr(localized_str).arg(map_val) + api.tr;
                 }
+
 
                 model: fieldList
                 delegate: GamepadField {
@@ -333,7 +339,7 @@ FocusScope {
             visible: root.currentPad
 
             GamepadPreview {
-                width: parent.width * 0.6
+                width: parent.width * (root.isLowRes ? 0.82 : 0.6)
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.verticalCenter: parent.verticalCenter
 
