@@ -18,6 +18,12 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Update theme submodule
+        shell: pwsh
+        run: |
+          git submodule sync
+          git submodule update --remote src/themes/pegasus-theme-grid
+
       - name: Install Qt 5.15.2
         id: install-qt
         uses: jurplel/install-qt-action@v4
