@@ -19,12 +19,14 @@ import QtQuick 2.0
 
 
 Item {
+    readonly property bool isLowRes: appWindow.height <= 300
+
     property alias text: title.text
 
     anchors.left: parent.left
     anchors.right: parent.right
     anchors.top: parent.top
-    height: vpx(74)
+    height: isLowRes ? 24 : vpx(74)
 
     z: 2
 
@@ -32,18 +34,18 @@ Item {
         id: title
 
         color: "#eee"
-        font.pixelSize: vpx(36)
+        font.pixelSize: isLowRes ? 16 : vpx(36)
         font.family: global.fonts.condensed
-        // font.bold: true
+        renderType: isLowRes ? Text.NativeRendering : Text.QtRendering
 
         anchors.left: parent.left
-        anchors.leftMargin: parent.width * 0.08
+        anchors.leftMargin: isLowRes ? 8 : parent.width * 0.08
         anchors.verticalCenter: parent.verticalCenter
     }
 
     Rectangle {
         width: parent.width * 0.97
-        height: vpx(1)
+        height: isLowRes ? 1 : vpx(1)
         color: "#555"
 
         anchors.bottom: parent.bottom
