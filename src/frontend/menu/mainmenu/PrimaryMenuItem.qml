@@ -16,11 +16,10 @@
 
 
 import QtQuick 2.15
-import QtQuick.Window 2.15
 
 
 GenericMenuItem {
-    readonly property bool isLowRes: Window.height <= 300
+    readonly property bool isLowRes: appWindow.height <= 300
 
     z: 1000
     activeColor: "#555"
