@@ -23,7 +23,7 @@ import QtQuick.Window 2.15
 FocusScope {
     id: root
 
-    readonly property bool isLowRes: Window.height <= 300
+    readonly property bool isLowRes: appWindow.height <= 300
 
     width: isLowRes ? Math.min(parent.width * 0.45, 150) : vpx(350)
     height: parent.height
