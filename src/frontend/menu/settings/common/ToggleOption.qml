@@ -28,7 +28,7 @@ FocusScope {
     property alias desc: description.text
     property alias checked: toggle.checked
 
-    property int fontSize: isLowRes ? 9 : vpx(22)
+    property int fontSize: isLowRes ? 8 : vpx(22)
     property int horizontalPadding: isLowRes ? 8 : vpx(30)
 
     width: parent.width
