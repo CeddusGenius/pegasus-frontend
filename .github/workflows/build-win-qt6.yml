@@ -40,7 +40,6 @@ jobs:
           modules: 'qtmultimedia qtshadertools qt5compat'
           tools: 'tools_openssl3_x64'
           setup-python: 'false'
-          extra: '--external 7z'
 
       - name: Download SDL2
         shell: pwsh
