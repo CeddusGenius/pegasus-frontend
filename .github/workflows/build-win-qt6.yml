@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: '3.14'
 
-      - name: Install Qt 6.8.3 & OpenSSL 3
+      - name: Install Qt 6.8.3
         id: install-qt
         uses: jurplel/install-qt-action@v4
         with:
@@ -38,7 +38,6 @@ jobs:
           target: 'desktop'
           arch: 'win64_msvc2022_64'
           modules: 'qtmultimedia qtshadertools qt5compat'
-          tools: 'tools_openssl3_x64'
           setup-python: 'false'
 
       - name: Download SDL2
@@ -84,9 +83,15 @@ jobs:
           if (Test-Path "${{ env.QT_ROOT_DIR }}\plugins\multimedia") {
             Copy-Item -Path "${{ env.QT_ROOT_DIR }}\plugins\multimedia" -Destination "dist\multimedia" -Recurse -Force
           }
-          $qtBaseDir = Split-Path -Parent (Split-Path -Parent $env:QT_ROOT_DIR)
-          Copy-Item -Path "$qtBaseDir\Tools\OpenSSLv3\Win_x64\bin\libcrypto-3-x64.dll" -Destination "dist\"
-          Copy-Item -Path "$qtBaseDir\Tools\OpenSSLv3\Win_x64\bin\libssl-3-x64.dll" -Destination "dist\"
+          $cryptoDll = Get-ChildItem -Path "C:\" -Filter "libcrypto-3-x64.dll" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          $sslDll = Get-ChildItem -Path "C:\" -Filter "libssl-3-x64.dll" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (!($cryptoDll -and $sslDll)) {
+            choco install openssl -y --no-progress
+            $cryptoDll = Get-ChildItem -Path "C:\Program Files\OpenSSL-Win64" -Filter "libcrypto-3-x64.dll" -Recurse | Select-Object -First 1
+            $sslDll = Get-ChildItem -Path "C:\Program Files\OpenSSL-Win64" -Filter "libssl-3-x64.dll" -Recurse | Select-Object -First 1
+          }
+          Copy-Item -Path $cryptoDll.FullName -Destination "dist\"
+          Copy-Item -Path $sslDll.FullName -Destination "dist\"
           Compress-Archive -Path "dist\*" -DestinationPath "pegasus-fe-win64-qt6.zip" -Force
 
       - name: Upload Windows Build
