@@ -94,7 +94,8 @@ jobs:
         run: |
           gh release view win64-qt5-latest 2>$null
           if ($LASTEXITCODE -ne 0) {
-            gh release create win64-qt5-latest "pegasus-fe-win64-qt5.zip" --title "Pegasus Frontend Windows x64 (Qt 5)" --notes "Dernière compilation automatique Windows 64-bit (Qt 5.15.2)." --target master
+            gh release create win64-qt5-latest "pegasus-fe-win64-qt5.zip" --title "Pegasus Frontend Windows x64 (Qt 5) CRT 240/288p" --notes "Dernière compilation automatique Windows 64-bit (Qt 5.15.2) pour ArcadeBox (Version recommandée)." --target master --latest
           } else {
             gh release upload win64-qt5-latest "pegasus-fe-win64-qt5.zip" --clobber
+            gh release edit win64-qt5-latest --latest
           }
