@@ -99,3 +99,15 @@ jobs:
         with:
           name: pegasus-fe-win64-qt6
           path: pegasus-fe-win64-qt6.zip
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view win64-qt6-latest 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create win64-qt6-latest "pegasus-fe-win64-qt6.zip" --title "Pegasus Frontend Windows x64 (Qt 6)" --notes "Dernière compilation automatique Windows 64-bit (Qt 6.8.3)." --target qt6_v2
+          } else {
+            gh release upload win64-qt6-latest "pegasus-fe-win64-qt6.zip" --clobber
+          }
