@@ -37,7 +37,7 @@ jobs:
           host: 'windows'
           target: 'desktop'
           arch: 'win64_msvc2022_64'
-          modules: 'qtmultimedia qtshadertools qtsvg qt5compat'
+          modules: 'qtmultimedia qtshadertools qt5compat'
           tools: 'tools_openssl3_x64'
           setup-python: 'false'
           extra: '--external 7z'
