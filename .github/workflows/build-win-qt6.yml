@@ -39,6 +39,7 @@ jobs:
           arch: 'win64_msvc2022_64'
           modules: 'qtmultimedia qtshadertools qtsvg qt5compat'
           tools: 'tools_openssl3_x64'
+          setup-python: 'false'
 
       - name: Download SDL2
         shell: pwsh
